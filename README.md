@@ -1,7 +1,7 @@
 
 ## Live Demo
 
-Hosted via GitHub Pages: `(https://shawarmalver17.github.io/reading-corner/)`  
+Hosted via GitHub Pages: `https://shawarmalver17.github.io/reading-corner/`  
 
 ## What it does
 - **Books loaded from XML:** Reads the book list from `books.xml` (with `books.dtd` and `books.xsl` included), and has a backup list in JS just in case.

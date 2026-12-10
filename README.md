@@ -32,3 +32,4 @@ Hosted via GitHub Pages: `(https://shawarmalver17.github.io/reading-corner/)`
     ├── store.js        # Cart, currency switch, and localStorage
     ├── ui.js           # Renders cards, modals, cart drawer, and toasts
     └── main.js         # Button clicks and startup
+    └── xml_page.js     # Search, filter, currency, and cart logic for books.xml

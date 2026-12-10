@@ -14,18 +14,21 @@ Hosted via GitHub Pages: `(https://shawarmalver17.github.io/reading-corner/)`
 
 ---
 
-## Project Structure
+## Project Structure 
 
 ```text
-├── index.html          # Main storefront page (carousel, search, collection, modals, cart drawer)
-├── books.xml           # Structured XML catalog of all books
-├── books.dtd           # Document Type Definition validating books.xml
-├── books.xsl           # XSLT stylesheet for viewing books.xml directly in a browser
-├── css/                # Stylesheets for layout, animations, modals, and responsive design
-├── images/             # Book cover artwork
+├── index.html          # Main page
+├── books.xml           # Book data
+├── books.dtd           # XML structure rules
+├── books.xsl           # Styling for viewing books.xml directly
+├── images/             # Book covers
+├── css/
+│   ├── base.css        # Variables, resets, fonts, and general page layout
+│   ├── components.css  # Navbar, book cards, buttons, and search bar
+│   ├── carousel.css    # Infinite scrolling animation for Top Sellers
+│   └── overlays.css    # Slide-out cart drawer, book details modal, and toast popup
 └── js/
-    ├── data.js         # Hardcoded fallback catalog and async XML loader/parser
-    ├── store.js        # Application state, currency conversion, and localStorage cart logic
-    ├── ui.js           # DOM rendering, HTML templates, toast alerts, modals, and drawers
-    └── main.js         # Entry point, event delegation, and app initialization
-
+    ├── data.js         # Backup book list + XML loader
+    ├── store.js        # Cart, currency switch, and localStorage
+    ├── ui.js           # Renders cards, modals, cart drawer, and toasts
+    └── main.js         # Button clicks and startup

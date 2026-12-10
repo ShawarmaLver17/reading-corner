@@ -1,28 +1,31 @@
-# Gng check project info belw
-# Project structure:
-    bookstore/
-        |
-        ├──index.html -> main html page
-        ├──books.xml  -> stores all books data
-        ├──books.dtd  -> defines and validate all xml structure
-        ├──books.xsl  -> transforms all xml data, commonly to html
-        ├──README.md  -> project info
-        ├──css/
-        |   |
-        |   ├──xml_page.css -> styles xml_page
-        |   ├──background_css -> styles main HTML page
-        |   ├──genres-section.css -> styles genres section in main HTML page
-        |
-        └──images/ -> all cover images stored here
 
-# Porject desc:
-**Experimental coursework website for a bookstore, can be used later on for other projects**
-# Main points:
-- **Rename all html instances to "index" -> default conventional homepage filename**
-- **use xml for data storage**
-- **dtd is used to define legal and definite structure and validate xml docxs**
-- **xsl transforms xml data to another format, commonly html tables**
+## Live Demo
 
-I HATE GAIN EAGERS!!!!!!!!!!!!
-P.S: Zia will return in Avengers Doomsday
+Hosted via GitHub Pages: `(https://shawarmalver17.github.io/reading-corner/)`  
+
+## What it does
+- **Books loaded from XML:** Reads the book list from `books.xml` (with `books.dtd` and `books.xsl` included), and has a backup list in JS just in case.
+- **Top Sellers Carousel:** Looping carousel at the top showing the first 10 books.
+- **Filter & Sort:** Filter by genre using the buttons or dropdown, and sort by price or title (A–Z).
+- **Search:** Live search bar that checks titles, authors, genres, and ISBNs as you type.
+- **USD / MUR Toggle:** Switch prices between Dollars (`$`) and Rupees (`Rs`), saved in `localStorage`.
+- **Shopping Cart:** Add books, change quantities, remove items, clear the cart, or checkout. Everything stays saved if you refresh the page.
+- **Book Details Popup:** Click any book card or the **Info** button to see the description and ISBN.
+
+---
+
+## Project Structure
+
+```text
+├── index.html          # Main storefront page (carousel, search, collection, modals, cart drawer)
+├── books.xml           # Structured XML catalog of all books
+├── books.dtd           # Document Type Definition validating books.xml
+├── books.xsl           # XSLT stylesheet for viewing books.xml directly in a browser
+├── css/                # Stylesheets for layout, animations, modals, and responsive design
+├── images/             # Book cover artwork
+└── js/
+    ├── data.js         # Hardcoded fallback catalog and async XML loader/parser
+    ├── store.js        # Application state, currency conversion, and localStorage cart logic
+    ├── ui.js           # DOM rendering, HTML templates, toast alerts, modals, and drawers
+    └── main.js         # Entry point, event delegation, and app initialization
 

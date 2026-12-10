@@ -1,0 +1,69 @@
+/* Genre section styling */
+#genres {
+    background: transparent;
+    padding: 0;
+    margin: 20px 0 35px;
+}
+
+#genres h3 {
+    color: #49382e;
+    margin-bottom: 8px;
+}
+
+#genres p {
+    color: #79513b;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.genres-list {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    gap: 10px;
+    list-style: none;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.genres-list li {
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+}
+
+.genre-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: #49382e;
+    color: #fffdf8;
+    text-align: center;
+    text-decoration: none;
+    padding: 13px 10px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.genre-button:hover,
+.genre-button:focus-visible {
+    background-color: #79513b;
+    color: #fffdf8;
+}
+
+.genre-button.active {
+    background-color: #79513b;
+    border-color: #3e3038;
+    box-shadow: 0 2px 6px rgba(62, 48, 56, 0.25);
+}
+
+@media (max-width: 600px) {
+    .genres-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

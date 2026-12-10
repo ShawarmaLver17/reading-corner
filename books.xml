@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="books.xsl"?>
+<!DOCTYPE bookstore SYSTEM "books.dtd">
+
+<bookstore>
+    <book id="davinci">
+        <title>The Da Vinci Code</title>
+        <author>Dan Brown</author>
+        <genre>Thriller</genre>
+        <price>$9.99</price>
+        <ISBN>9780552154017</ISBN>
+        <image>images/the_da_vinci_code.jpg</image>
+        <description>Symbologist Robert Langdon uncovers a trail of cryptic clues hidden in Leonardo da Vinci's works after a murder at the Louvre.</description>
+    </book>
+
+    <book id="dune">
+        <title>Dune</title>
+        <author>Frank Herbert</author>
+        <genre>Science Fiction</genre>
+        <price>$12.19</price>
+        <ISBN>9780441172719</ISBN>
+        <image>images/dune.jpg</image>
+        <description>Set on the desert planet Arrakis, young Paul Atreides navigates political betrayal, prophecy, and the control of the universe's most valuable resource.</description>
+    </book>
+
+    <book id="harrypotter">
+        <title>Harry Potter and the Deathly Hallows</title>
+        <author>J.K. Rowling</author>
+        <genre>Fantasy</genre>
+        <price>$24.99</price>
+        <ISBN>9780747591078</ISBN>
+        <image>images/Harry_Potter_and_the_Deathly_Hallows.jpg</image>
+        <description>Harry, Ron, and Hermione leave Hogwarts behind to hunt down Voldemort's remaining Horcruxes in the final battle for the wizarding world.</description>
+    </book>
+
+    <book id="hobbit">
+        <title>The Hobbit</title>
+        <author>J.R.R. Tolkien</author>
+        <genre>Fantasy</genre>
+        <price>$14.99</price>
+        <ISBN>9780547928227</ISBN>
+        <image>images/the_hobbit.jpg</image>
+        <description>Home-loving Bilbo Baggins is swept into an unexpected quest with a company of dwarves to reclaim the Lonely Mountain from the dragon Smaug.</description>
+    </book>
+
+    <book id="book1984">
+        <title>1984</title>
+        <author>George Orwell</author>
+        <genre>Science Fiction</genre>
+        <price>$10.99</price>
+        <ISBN>9780451524935</ISBN>
+        <image>images/1984.jpg</image>
+        <description>In a totalitarian surveillance state ruled by Big Brother, Winston Smith risks everything for independent thought and truth.</description>
+    </book>
+
+    <book id="pride">
+        <title>Pride and Prejudice</title>
+        <author>Jane Austen</author>
+        <genre>Romance</genre>
+        <price>$8.99</price>
+        <ISBN>9780141439518</ISBN>
+        <image>images/pride_and_prejudice.jpg</image>
+        <description>Elizabeth Bennet and the proud Mr. Darcy clash over class, first impressions, and family expectations in Regency-era England.</description>
+    </book>
+
+    <book id="boat">
+        <title>Three Men in a Boat</title>
+        <author>Jerome K. Jerome</author>
+        <genre>Comedy</genre>
+        <price>$9.49</price>
+        <ISBN>9780140437504</ISBN>
+        <image>images/Three Men in a Boat.webp</image>
+        <description>Three Victorian friends and their dog Montmorency embark on a misadventure-filled boating holiday up the River Thames.</description>
+    </book>
+
+    <book id="treasure">
+        <title>Treasure Island</title>
+        <author>Robert Louis Stevenson</author>
+        <genre>Adventure</genre>
+        <price>$11.99</price>
+        <ISBN>9780141321004</ISBN>
+        <image>images/Treasure Island.jpg</image>
+        <description>Young Jim Hawkins sets sail on the Hispaniola with a mysterious treasure map—and a crew led by the charismatic pirate Long John Silver.</description>
+    </book>
+
+    <book id="gonegirl">
+        <title>Gone Girl</title>
+        <author>Gillian Flynn</author>
+        <genre>Thriller</genre>
+        <price>$13.99</price>
+        <ISBN>9780307588371</ISBN>
+        <image>images/Gone Girl.jpg</image>
+        <description>When Amy Dunne vanishes on her fifth wedding anniversary, media scrutiny and dark secrets turn suspicion onto her husband Nick.</description>
+    </book>
+
+    <book id="sapiens">
+        <title>Sapiens</title>
+        <author>Yuval Noah Harari</author>
+        <genre>World History</genre>
+        <price>$18.99</price>
+        <ISBN>9780062316097</ISBN>
+        <image>images/sapiens.jpg</image>
+        <description>A sweeping narrative tracing how Homo sapiens evolved from prehistoric foragers to builders of empires, religions, and modern science.</description>
+    </book>
+
+<book id="geography">
+    <title>Prisoners of Geography</title>
+    <author>Tim Marshall</author>
+    <genre>Geography</genre>
+    <price>$16.99</price>
+    <ISBN>9781783962433</ISBN>
+    <image>images/prisoners_of_geography.jpg</image>
+    <description>Ten maps reveal how mountains, rivers, seas, and climate shape world politics and the strategic choices of global powers.</description>
+</book>
+
+<book id="dracula">
+    <title>Dracula</title>
+    <author>Bram Stoker</author>
+    <genre>Horror</genre>
+    <price>$9.99</price>
+    <ISBN>9780141439846</ISBN>
+    <image>images/dracula.jpg</image>
+    <description>Told through letters and diary entries, Jonathan Harker and Professor Van Helsing confront Count Dracula's terror spreading from Transylvania to London.</description>
+</book>
+
+<book id="martian">
+    <title>The Martian</title>
+    <author>Andy Weir</author>
+    <genre>Science Fiction</genre>
+    <price>$15.99</price>
+    <ISBN>9780553418026</ISBN>
+    <image>images/the_martian.jpg</image>
+    <description>Stranded alone on Mars after a dust storm, astronaut Mark Watney uses ingenuity, botany, and dark humor to survive until rescue.</description>
+</book>
+
+<book id="romeo">
+    <title>Romeo and Juliet</title>
+    <author>William Shakespeare</author>
+    <genre>Romance</genre>
+    <price>$7.99</price>
+    <ISBN>9780743477116</ISBN>
+    <image>images/romeo_and_juliet.jpg</image>
+    <description>Shakespeare's timeless tragedy of two young star-crossed lovers caught between the bitter feud of the Montague and Capulet families.</description>
+</book>
+
+<book id="jurassic">
+    <title>Jurassic Park</title>
+    <author>Michael Crichton</author>
+    <genre>Adventure</genre>
+    <price>$14.49</price>
+    <ISBN>9780345538987</ISBN>
+    <image>images/jurassic_park.jpg</image>
+    <description>A billionaire's island theme park filled with genetically cloned dinosaurs spirals into chaos when security systems fail.</description>
+</book>
+</bookstore>

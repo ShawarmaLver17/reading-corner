@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>The Reading Corner</title>
+        <link rel="stylesheet" href="css/background.css">
+        <link rel="stylesheet" href="css/genres-section.css">
+        <link rel="stylesheet" href="css/searchbar.css">
+        <link rel="stylesheet" href="css/store-ui.css">
+    </head>
+    <body>
+        <header>
+            <h1>The Reading Corner</h1>
+            <p>Your friendly neighbourhood bookstore</p>
+        </header>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#collection">Browse Collection</a>
+            <a href="books.xml">Book Collection</a>
+            <div class="nav-actions">
+                <button type="button" id="currency-toggle-btn" class="nav-pill-btn">Currency: USD ($)</button>
+                <button type="button" id="open-cart-btn" class="nav-pill-btn" aria-label="Open shopping cart">
+                    Cart <span id="nav-cart-count" class="cart-badge">0</span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <aside class="sidebar">
+                <h2>Our details</h2>
+                <ul>
+                    <li><a href="#top-sellers">Top Sellers</a></li>
+                    <li><a href="#genres">Our Genres</a></li>
+                    <li><a href="#collection">Full Collection</a></li>
+                    <li><a href="#opening-hours">Opening Hours</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+
+                <details class="about-us" open>
+                    <summary>About Us</summary>
+                    <p>
+                        The Reading Corner is an experimental online bookstore designed to bring readers closer to books they adore.
+                        From timeless classics to modern bestsellers, we have something for everyone!
+                    </p>
+                </details>
+            </aside>
+
+            <main>
+                <!-- Interactive Search Bar -->
+                <section class="search-bar">
+                    <form id="search-form" class="search-form" role="search">
+                        <label for="search-input" class="visually-hidden">Search books</label>
+                        <input id="search-input" type="search" placeholder="Search by title, author, genre, or ISBN..." autocomplete="off">
+                        <button type="submit">Search</button>
+                        <button type="button" id="clear-search-btn" class="btn-clear-search">Clear</button>
+                    </form>
+                    <div id="search-results" class="search-results" aria-live="polite"></div>
+                </section>
+
+                <!-- Top Sellers Carousel -->
+                <div class="carousel-header">
+                    <h2 id="top-sellers">Our Top Sellers</h2>
+                    <span class="carousel-hint">Hover to pause &bull; Click any book for details or add to cart</span>
+                </div>
+
+                <div class="carousel">
+                    <div id="carousel-group-primary" class="group"></div>
+                    <div id="carousel-group-clone" class="group" aria-hidden="true"></div>
+                </div>
+
+                <!-- Genre Section -->
+                <section id="genres">
+                    <h2>Our tailored genres</h2>
+                    <h3>We offer a wide variety of literary genres for you to enjoy!</h3>
+                    <p>Click a genre to filter our collection below (click again to show all)</p>
+                    <ul class="genres-list">
+                        <li><button type="button" class="genre-button" data-genre="Fantasy">Fantasy</button></li>
+                        <li><button type="button" class="genre-button" data-genre="Science Fiction">Science Fiction</button></li>
+                        <li><button type="button" class="genre-button" data-genre="Romance">Romance</button></li>
+                        <li><button type="button" class="genre-button" data-genre="Comedy">Comedy</button></li>
+                        <li><button type="button" class="genre-button" data-genre="Adventure">Adventure</button></li>
+                        <li><button type="button" class="genre-button" data-genre="Thriller">Thriller</button></li>
+                        <li><button type="button" class="genre-button" data-genre="World History">World History</button></li>
+                        <li><button type="button" class="genre-button" data-genre="Geography">Geography</button></li>
+                        <li><button type="button" class="genre-button" data-genre="Horror">Horror</button></li>
+                    </ul>
+                </section>
+
+                <!-- Full Collection Grid (Synced with books.xml) -->
+                <section id="collection">
+                    <h2>Our Collection of Books</h2>
+                    <div class="collection-controls">
+                        <div class="collection-controls-left">
+                            <label for="collection-genre-select">Genre:</label>
+                            <select id="collection-genre-select">
+                                <option value="all">All Genres</option>
+                                <option value="Fantasy">Fantasy</option>
+                                <option value="Science Fiction">Science Fiction</option>
+                                <option value="Romance">Romance</option>
+                                <option value="Comedy">Comedy</option>
+                                <option value="Adventure">Adventure</option>
+                                <option value="Thriller">Thriller</option>
+                                <option value="World History">World History</option>
+                                <option value="Geography">Geography</option>
+                                <option value="Horror">Horror</option>
+                            </select>
+
+                            <label for="collection-sort-select">Sort by:</label>
+                            <select id="collection-sort-select">
+                                <option value="default">Featured</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="title-asc">Title: A to Z</option>
+                            </select>
+                        </div>
+                        <span id="collection-count" class="collection-count">Showing 15 of 15 books</span>
+                    </div>
+                    <div id="collection-grid" class="books-grid"></div>
+                </section>
+
+                <!-- Opening Hours Table -->
+                <section id="opening-hours">
+                    <h2>Opening Hours</h2>
+                    <table class="table">
+                        <tr>
+                            <th>Day</th>
+                            <th>Opening Hours</th>
+                            <th>Closing Hours</th>
+                        </tr>
+                        <tr>
+                            <td>Monday - Friday</td>
+                            <td>08:30 AM</td>
+                            <td>06:00 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Saturday</td>
+                            <td>09:00 AM</td>
+                            <td>04:30 PM</td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td colspan="2">Closed</td>
+                        </tr>
+                    </table>
+                </section>
+
+                <!-- Contact Us Section -->
+                <section id="contact">
+                    <h2>Contact us!</h2>
+                    <p><strong>Address:</strong> 82 Pine Way, Petit Raffray, Rivière du Rempart, Mauritius, 42602</p>
+                    <p><strong>Telephone:</strong> +230 111 1111</p>
+                    <p><strong>Email:</strong> TheReadingCorner@gmail.com</p>
+                </section>
+            </main>
+        </div>
+
+        <!-- Backdrop for Drawer & Modal -->
+        <div id="overlay-backdrop" class="overlay-backdrop"></div>
+
+        <!-- Slide-out Shopping Cart Drawer -->
+        <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping cart">
+            <div class="cart-drawer-header">
+                <h2>Your Shopping Cart</h2>
+                <button type="button" id="close-cart-btn" class="icon-close-btn" aria-label="Close cart">&times;</button>
+            </div>
+            <div id="cart-items-list" class="cart-items-list"></div>
+            <div class="cart-drawer-footer">
+                <div class="cart-subtotal-row">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="cart-footer-actions">
+                    <button type="button" id="clear-cart-btn" class="btn-clear-cart">Clear Cart</button>
+                    <button type="button" id="checkout-btn" class="btn-checkout">Checkout</button>
+                </div>
+                <div id="checkout-banner" class="checkout-banner" role="status"></div>
+            </div>
+        </aside>
+
+        <!-- Book Quick-View Modal -->
+        <div id="book-modal" class="book-modal" role="dialog" aria-modal="true" aria-labelledby="modal-book-title">
+            <div class="modal-top">
+                <h2 id="modal-book-title">Book Title</h2>
+                <button type="button" id="close-modal-btn" class="modal-close-dark" aria-label="Close details">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="modal-image-wrap"></div>
+                <div class="modal-meta">
+                    <p><strong>Author:</strong> <span id="modal-book-author"></span></p>
+                    <p><strong>Genre:</strong> <span id="modal-book-genre"></span></p>
+                    <p><strong>ISBN:</strong> <span id="modal-book-isbn"></span></p>
+                    <p id="modal-book-desc"></p>
+                    <p class="modal-price" id="modal-book-price"></p>
+                    <button type="button" id="modal-add-btn" class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <footer>
+            <p>&copy; 2026 The Reading Corner. All rights reserved</p>
+        </footer>
+
+       <script type="module" src="js/main.js"></script>
+    </body>
+</html>

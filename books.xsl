@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:stylesheet version="1.0"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:bk="urn:reading-corner:books">
     <xsl:output method="html" encoding="UTF-8"/>
 
     <!-- main html layout -->
@@ -76,27 +78,27 @@
                 </thead>
                 <tbody>
                     <!-- loop through every book in books.xml -->
-                    <xsl:apply-templates select="bookstore/book"/>
+                    <xsl:apply-templates select="bk:bookstore/bk:book"/>
                 </tbody>
             </table>
         </div>
     </xsl:template>
 
     <!-- single book row -->
-    <xsl:template match="book">
+    <xsl:template match="bk:book">
         <!-- grab the number without the $ sign so we dont repeat this -->
-        <xsl:variable name="usd" select="translate(price, '$', '')"/>
-        <tr data-genre="{genre}">
-            <td><strong><xsl:value-of select="title"/></strong></td>
-            <td><xsl:value-of select="author"/></td>
-            <td><span class="genre-pill"><xsl:value-of select="genre"/></span></td>
-            <td class="xml-price" data-usd="{$usd}"><xsl:value-of select="price"/></td>
-            <td><xsl:value-of select="ISBN"/></td>
+        <xsl:variable name="usd" select="translate(bk:price, '$', '')"/>
+        <tr data-genre="{bk:genre}">
+            <td><strong><xsl:value-of select="bk:title"/></strong></td>
+            <td><xsl:value-of select="bk:author"/></td>
+            <td><span class="genre-pill"><xsl:value-of select="bk:genre"/></span></td>
+            <td class="xml-price" data-usd="{$usd}"><xsl:value-of select="bk:price"/></td>
+            <td><xsl:value-of select="bk:ISBN"/></td>
             <td>
                 <!-- save book details on the button so js can read it on click -->
                 <button type="button" class="xml-add-btn"
-                    data-id="{@id}" data-title="{title}" data-author="{author}"
-                    data-genre="{genre}" data-price="{$usd}" data-image="{image}">
+                    data-id="{@id}" data-title="{bk:title}" data-author="{bk:author}"
+                    data-genre="{bk:genre}" data-price="{$usd}" data-image="{bk:image}">
                     Add to Cart
                 </button>
             </td>

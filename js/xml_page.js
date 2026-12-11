@@ -1,106 +1,86 @@
-(() => {
-    // same localStorage keys as index.html so the cart and currency stay synced
+(() => { //wraps everything in a function that immediately starts
+    // same localStorage keys as index.html so the cart and currency stay in sync
     const CART_KEY = 'reading_corner_cart_v1';
     const CURR_KEY = 'reading_corner_currency';
     const MUR_RATE = 46;
-    const $ = id => document.getElementById(id); // shortcut so i dont type getElementById every time
+    const $ = id => document.getElementById(id);
+    const on = (id, event, fn) => $(id)?.addEventListener(event, fn); //find the element by id and if it exists, run function(fn) when event happens.
 
     let currency = localStorage.getItem(CURR_KEY) || 'USD';
 
-    // get cart from localStorage, return empty array if nothing is there yet
+    // read the cart, or an empty list if there isn't one yet
     const getCart = () => {
-        try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+        try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }//handling errors, JSON.parse(...) turns that text back into a JavaScript array
         catch { return []; }
     };
 
-    // save cart and update the navbar count
-    const saveCart = cart => {
-        localStorage.setItem(CART_KEY, JSON.stringify(cart));
-        updateBadge();
-    };
-
-    // count total books in cart for the top badge
+    // show the number of books in the cart in the navbar
     const updateBadge = () => {
-        const total = getCart().reduce((sum, item) => sum + item.qty, 0);
-        if ($('xml-cart-count')) $('xml-cart-count').textContent = total;
+        const badge = $('xml-cart-count');
+        if (badge) badge.textContent = getCart().reduce((sum, i) => sum + i.qty, 0);
     };
 
-    // switch all table prices between USD and MUR
+    // show every price, and the button label, in the chosen currency
     const renderPrices = () => {
+        const mur = currency === 'MUR';
         document.querySelectorAll('.xml-price').forEach(cell => {
             const usd = parseFloat(cell.dataset.usd || '0');
-            cell.textContent = currency === 'MUR'
-                ? `Rs ${Math.round(usd * MUR_RATE)}`
-                : `$${usd.toFixed(2)}`;
+            cell.textContent = mur ? `Rs ${Math.round(usd * MUR_RATE)}` : `$${usd.toFixed(2)}`;
         });
-        if ($('xml-currency-btn')) {
-            $('xml-currency-btn').textContent = currency === 'MUR'
-                ? 'Currency: MUR (Rs)'
-                : 'Currency: USD ($)';
-        }
+        const btn = $('xml-currency-btn');
+        if (btn) btn.textContent = mur ? 'Currency: MUR (Rs)' : 'Currency: USD ($)';
     };
 
-    // flip currency and save it
+    // switch USD <-> MUR and remember the choice
     const toggleCurrency = () => {
         currency = currency === 'USD' ? 'MUR' : 'USD';
         localStorage.setItem(CURR_KEY, currency);
         renderPrices();
     };
 
-    // add clicked book to cart (or just +1 qty if its already in there)
-    const handleAddToCart = btn => {
+    // add the clicked book to the cart, or +1 if it's already there
+    const addToCart = btn => {
         const cart = getCart();
         const { id, title, author, genre, price, image } = btn.dataset;
-        const existing = cart.find(item => item.id === id);
+        const item = cart.find(i => i.id === id);
+        if (item) item.qty += 1;
+        else cart.push({ id, title, author, genre, price: parseFloat(price), image: image || '', qty: 1 });
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        updateBadge();
 
-        if (existing) {
-            existing.qty += 1;
-        } else {
-            cart.push({ id, title, author, genre, price: parseFloat(price), image: image || '', qty: 1 });
-        }
-        saveCart(cart);
-
-        // change button text to Added! for a split second
+        // show "Added!" for a moment
         const orig = btn.textContent;
         btn.textContent = 'Added!';
         btn.classList.add('added');
         setTimeout(() => { btn.textContent = orig; btn.classList.remove('added'); }, 900);
     };
 
-    // filter rows based on search input and genre dropdown
+    // hide rows that don't match the search text and chosen genre
     const filterTable = () => {
         const q = ($('xml-search')?.value || '').trim().toLowerCase();
         const g = $('xml-genre-filter')?.value || 'all';
-
         document.querySelectorAll('#xml-books-table tbody tr').forEach(row => {
-            const matchesText = !q || row.textContent.toLowerCase().includes(q);
-            const matchesGenre = g === 'all' || row.dataset.genre === g;
-            row.style.display = (matchesText && matchesGenre) ? '' : 'none';
+            const show = row.textContent.toLowerCase().includes(q) && (g === 'all' || row.dataset.genre === g);
+            row.style.display = show ? '' : 'none';
         });
     };
 
-    // hook up all events on page load
-    const init = () => {
-        $('xml-currency-btn')?.addEventListener('click', toggleCurrency);
-        $('xml-search')?.addEventListener('input', filterTable);
-        $('xml-genre-filter')?.addEventListener('change', filterTable);
+    // hook up the controls
+    on('xml-currency-btn', 'click', toggleCurrency);
+    on('xml-search', 'input', filterTable);
+    on('xml-genre-filter', 'change', filterTable);
+    on('xml-books-table', 'click', e => {
+        const btn = e.target.closest('.xml-add-btn');
+        if (btn) addToCart(btn);
+    });
 
-        // listen for Add to Cart clicks anywhere inside the table
-        $('xml-books-table')?.addEventListener('click', e => {
-            const btn = e.target.closest('.xml-add-btn');
-            if (btn) handleAddToCart(btn);
-        });
+    // a link like books.html?genre=Fantasy filters the table straight away
+    const urlGenre = new URLSearchParams(location.search).get('genre');
+    if (urlGenre && $('xml-genre-filter')) {
+        $('xml-genre-filter').value = urlGenre;
+        filterTable();
+    }
 
-        // if user came here with ?genre=Fantasy in the url, filter automatically
-        const urlGenre = new URLSearchParams(window.location.search).get('genre');
-        if (urlGenre && $('xml-genre-filter')) {
-            $('xml-genre-filter').value = urlGenre;
-            filterTable();
-        }
-
-        renderPrices();
-        updateBadge();
-    };
-
-    init();
+    renderPrices();
+    updateBadge();
 })();

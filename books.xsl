@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet version="1.0"
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-    xmlns:bk="urn:reading-corner:books">
+    xmlns:bk="urn:reading-corner:books"
+    exclude-result-prefixes="bk">
     <xsl:output method="html" encoding="UTF-8"/>
 
     <!-- main html layout -->

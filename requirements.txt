@@ -1,0 +1,5 @@
+# XSLT does not work in some browsers, download appropriate extensions.
+# Since it is required to use the editor terminal to generate the website, do:
+    # in editor terminal, write py -m http.server (any number; say 3000)
+    # open a new terminal and execute start (your browser) http://localhost:(your server port number) --fullscreen
+    

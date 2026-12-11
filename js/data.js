@@ -26,9 +26,15 @@ export async function loadBooks() {
         const doc = new DOMParser().parseFromString(await res.text(), 'application/xml'); // Parse XML text into DOM
         if (doc.querySelector('parsererror')) return [...FALLBACK_BOOKS]; // Return fallback if XML is malformed
 
-        // Map each <book> node into a clean JS object
-        const parsed = [...doc.querySelectorAll('book')].map(n => {
-            const text = tag => n.querySelector(tag)?.textContent?.trim() || ''; // Helper to extract trimmed tag text
+        // Map each <book> node into a clean JS object.
+        // Namespace-aware lookup is required because books.xml uses a default namespace.
+        const bookNodes = [...doc.getElementsByTagNameNS('urn:reading-corner:books', 'book')];
+        const parsed = bookNodes.map(n => {
+            const text = tag => {
+                const element = n.getElementsByTagNameNS('urn:reading-corner:books', tag)[0];
+                return element?.textContent?.trim() || '';
+            };
+
             return {
                 id: n.getAttribute('id') || '',
                 title: text('title'),

@@ -33,3 +33,5 @@ Hosted via GitHub Pages: `https://shawarmalver17.github.io/reading-corner/`
     ├── ui.js           # Renders cards, modals, cart drawer, and toasts
     └── main.js         # Button clicks and startup
     └── xml_page.js     # Search, filter, currency, and cart logic for books.xml
+
+Note: If the XML page does not display or function correctly, you may need to download and install the appropriate browser extensions to enable XML and XSLT support.

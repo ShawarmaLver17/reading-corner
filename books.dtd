@@ -1,10 +1,26 @@
-<!--(item+) simply means >=1 elements possible-->
+<!--in this file we define and enforce the set of rules for our XML-->
+
+<!--(item+) simply means >=1 elements possible, in this case we are using book--> 
 <!--# means >= 0 elements possible-->
 <!--PCDATA means text content within an ELEMENT-->
-<!--NOTE: dtd is case sensitive-->
+<!--NOTE: dtd is case sensitive; !element would not work-->
+
+<!--!ELEMENT is a declaration to the xml parser
+that an element named bookstore must contain 1 or more (>= 1) book elements -->
+<!--Should be zero or more (>= 0) be used; use the symbol * as in (book*)-->
+<!--Similarly, should it be 0 or 1; use ? as in (book?)-->
 <!ELEMENT bookstore (book+)>
+
+<!--Here we define the exact sequence of the child elements inside every book-->
+<!--NOTE: Order is VERY IMPORTANT and NOT INTERCHANGEABLE-->
 <!ELEMENT book (title, author, genre, price, ISBN, image?, description?)>
+
+<!--Here we  declare a mandatory attribute id for each book;
+each id must be unique-->
 <!ATTLIST book id ID #REQUIRED>
+
+<!--Here we specify that the elements below contain content to be read by the
+XML parser-->
 <!ELEMENT title (#PCDATA)>
 <!ELEMENT author (#PCDATA)>
 <!ELEMENT genre (#PCDATA)>

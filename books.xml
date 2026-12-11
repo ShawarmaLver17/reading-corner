@@ -103,53 +103,53 @@
         <description>A sweeping narrative tracing how Homo sapiens evolved from prehistoric foragers to builders of empires, religions, and modern science.</description>
     </book>
 
-<book id="geography">
-    <title>Prisoners of Geography</title>
-    <author>Tim Marshall</author>
-    <genre>Geography</genre>
-    <price>$16.99</price>
-    <ISBN>9781783962433</ISBN>
-    <image>images/prisoners_of_geography.jpg</image>
-    <description>Ten maps reveal how mountains, rivers, seas, and climate shape world politics and the strategic choices of global powers.</description>
-</book>
+    <book id="geography">
+        <title>Prisoners of Geography</title>
+        <author>Tim Marshall</author>
+        <genre>Geography</genre>
+        <price>$16.99</price>
+        <ISBN>9781783962433</ISBN>
+        <image>images/prisoners_of_geography.jpg</image>
+        <description>Ten maps reveal how mountains, rivers, seas, and climate shape world politics and the strategic choices of global powers.</description>
+    </book>
 
-<book id="dracula">
-    <title>Dracula</title>
-    <author>Bram Stoker</author>
-    <genre>Horror</genre>
-    <price>$9.99</price>
-    <ISBN>9780141439846</ISBN>
-    <image>images/dracula.jpg</image>
-    <description>Told through letters and diary entries, Jonathan Harker and Professor Van Helsing confront Count Dracula's terror spreading from Transylvania to London.</description>
-</book>
+    <book id="dracula">
+        <title>Dracula</title>
+        <author>Bram Stoker</author>
+        <genre>Horror</genre>
+        <price>$9.99</price>
+        <ISBN>9780141439846</ISBN>
+        <image>images/dracula.jpg</image>
+        <description>Told through letters and diary entries, Jonathan Harker and Professor Van Helsing confront Count Dracula's terror spreading from Transylvania to London.</description>
+    </book>
 
-<book id="martian">
-    <title>The Martian</title>
-    <author>Andy Weir</author>
-    <genre>Science Fiction</genre>
-    <price>$15.99</price>
-    <ISBN>9780553418026</ISBN>
-    <image>images/the_martian.jpg</image>
-    <description>Stranded alone on Mars after a dust storm, astronaut Mark Watney uses ingenuity, botany, and dark humor to survive until rescue.</description>
-</book>
+    <book id="martian">
+        <title>The Martian</title>
+        <author>Andy Weir</author>
+        <genre>Science Fiction</genre>
+        <price>$15.99</price>
+        <ISBN>9780553418026</ISBN>
+        <image>images/the_martian.jpg</image>
+        <description>Stranded alone on Mars after a dust storm, astronaut Mark Watney uses ingenuity, botany, and dark humor to survive until rescue.</description>
+    </book>
 
-<book id="romeo">
-    <title>Romeo and Juliet</title>
-    <author>William Shakespeare</author>
-    <genre>Romance</genre>
-    <price>$7.99</price>
-    <ISBN>9780743477116</ISBN>
-    <image>images/romeo_and_juliet.jpg</image>
-    <description>Shakespeare's timeless tragedy of two young star-crossed lovers caught between the bitter feud of the Montague and Capulet families.</description>
-</book>
+    <book id="romeo">
+        <title>Romeo and Juliet</title>
+        <author>William Shakespeare</author>
+        <genre>Romance</genre>
+        <price>$7.99</price>
+        <ISBN>9780743477116</ISBN>
+        <image>images/romeo_and_juliet.jpg</image>
+        <description>Shakespeare's timeless tragedy of two young star-crossed lovers caught between the bitter feud of the Montague and Capulet families.</description>
+    </book>
 
-<book id="jurassic">
-    <title>Jurassic Park</title>
-    <author>Michael Crichton</author>
-    <genre>Adventure</genre>
-    <price>$14.49</price>
-    <ISBN>9780345538987</ISBN>
-    <image>images/jurassic_park.jpg</image>
-    <description>A billionaire's island theme park filled with genetically cloned dinosaurs spirals into chaos when security systems fail.</description>
-</book>
+    <book id="jurassic">
+        <title>Jurassic Park</title>
+        <author>Michael Crichton</author>
+        <genre>Adventure</genre>
+        <price>$14.49</price>
+        <ISBN>9780345538987</ISBN>
+        <image>images/jurassic_park.jpg</image>
+        <description>A billionaire's island theme park filled with genetically cloned dinosaurs spirals into chaos when security systems fail.</description>
+    </book>
 </bookstore>

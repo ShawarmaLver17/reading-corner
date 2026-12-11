@@ -1,6 +1,4 @@
-/* =========================================================
-   THEME COLORS (same palette used across all sections)
-   ========================================================= */
+/* theme palette — keeps all browns/creams consistent across every popup and section */
 :root {
     --bg-cream: #f8f4ec;
     --bg-sand: #e8dcc8;
@@ -11,11 +9,8 @@
     --text-dark: #3e3038;
 }
 
-/* =========================================================
-   1. COLLECTION FILTER BAR & BOOKS GRID
-   ========================================================= */
-
-/* top filter/sort bar above the books grid */
+/* --- 1. COLLECTION CONTROLS & BOOKS GRID --- */
+/* filter/sort bar sitting right above the main book grid */
 .collection-controls {
     display: flex;
     flex-wrap: wrap;
@@ -24,71 +19,56 @@
     gap: 12px;
     margin: 14px 0 18px;
     padding: 12px 14px;
-    background-color: var(--bg-sand);
+    background: var(--bg-sand);
     border: 1px solid var(--border-tan);
     border-radius: 8px;
 }
 
-.collection-controls-left {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-}
+/* groups the label and dropdown together on the left side */
+.collection-controls-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.collection-controls label, .collection-count { font-size: 14px; font-weight: bold; color: var(--brown-dark); }
 
-.collection-controls label,
-.collection-count {
-    font-size: 14px;
-    font-weight: bold;
-    color: var(--brown-dark);
-}
-
+/* sort dropdown menu */
 .collection-controls select {
     padding: 7px 10px;
     border-radius: 6px;
     border: 1px solid var(--brown-mid);
-    background-color: var(--bg-card);
+    background: var(--bg-card);
     color: var(--text-dark);
-    font-family: inherit;
-    font-size: 14px;
+    font: 14px inherit;
 }
 
-/* responsive grid for the main collection */
+/* auto-wrapping grid so book cards fit any screen width nicely */
 .books-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
     gap: 16px;
 }
+/* overrides the fixed card width used inside the top carousel */
+.books-grid .card { width: 100%; flex: none; }
 
-/* make cards fill their grid column instead of using carousel fixed width */
-.books-grid .card {
-    width: 100%;
-    flex: none;
+/* --- 2. BACKDROP, OVERLAY VISIBILITY & CLOSE BTNS --- */
+/* hide backdrop and book modal until js adds the .open class */
+.overlay-backdrop, .book-modal {
+    opacity: 0;
+    visibility: hidden;
+}
+.overlay-backdrop.open, .book-modal.open {
+    opacity: 1;
+    visibility: visible;
 }
 
-/* =========================================================
-   2. DARK BACKDROP & SHARED CLOSE BUTTONS
-   ========================================================= */
-
-/* dark overlay behind cart drawer and book popup */
+/* dark dim layer behind the cart drawer and book modal */
 .overlay-backdrop {
     position: fixed;
     inset: 0;
     background: rgba(34, 24, 19, 0.55);
     z-index: 1000;
-    opacity: 0;
-    visibility: hidden;
     transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
-.overlay-backdrop.open {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* shared sizing for X close buttons in drawer and modal */
-.icon-close-btn,
-.modal-close-dark {
+/* shared size and shape for the X close buttons in both overlays */
+.icon-close-btn, .modal-close-dark {
     width: 32px;
     height: 32px;
     border-radius: 6px;
@@ -96,27 +76,14 @@
     color: var(--bg-card);
     cursor: pointer;
 }
+/* cart drawer close button (transparent with tan border) */
+.icon-close-btn { background: transparent; border: 1px solid var(--border-tan); line-height: 1; }
+.icon-close-btn:hover { background: var(--brown-mid); }
+/* modal close button (solid dark brown) */
+.modal-close-dark { background: var(--brown-dark); border: none; }
 
-.icon-close-btn {
-    background: transparent;
-    border: 1px solid var(--border-tan);
-    line-height: 1;
-}
-
-.icon-close-btn:hover {
-    background-color: var(--brown-mid);
-}
-
-.modal-close-dark {
-    background-color: var(--brown-dark);
-    border: none;
-}
-
-/* =========================================================
-   3. SLIDE-OUT CART DRAWER
-   ========================================================= */
-
-/* drawer slides in from the right when .open is added */
+/* --- 3. SLIDE-OUT CART DRAWER --- */
+/* starts off-screen to the right (translateX 100%) and slides in when .open is toggled */
 .cart-drawer {
     position: fixed;
     top: 0;
@@ -124,7 +91,7 @@
     width: 390px;
     max-width: 94vw;
     height: 100vh;
-    background-color: var(--bg-cream);
+    background: var(--bg-cream);
     border-left: 3px solid var(--brown-dark);
     z-index: 1050;
     display: flex;
@@ -133,42 +100,24 @@
     transition: transform 0.28s ease;
     box-shadow: -6px 0 24px rgba(0, 0, 0, 0.22);
 }
+.cart-drawer.open { transform: translateX(0); }
 
-.cart-drawer.open {
-    transform: translateX(0);
-}
-
+/* top dark brown bar inside the cart drawer */
 .cart-drawer-header {
-    background-color: var(--brown-dark);
+    background: var(--brown-dark);
     color: var(--bg-card);
     padding: 18px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
+.cart-drawer-header h2 { margin: 0; color: var(--bg-card); border: none; padding: 0; font-size: 20px; }
 
-.cart-drawer-header h2 {
-    margin: 0;
-    color: var(--bg-card);
-    border: none;
-    padding: 0;
-    font-size: 20px;
-}
+/* scrollable middle area so long carts dont push the checkout button off screen */
+.cart-items-list { flex: 1; overflow-y: auto; padding: 16px 20px; }
+.cart-empty { text-align: center; padding: 40px 10px; color: var(--brown-mid); }
 
-/* scrollable middle section holding added books */
-.cart-items-list {
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px 20px;
-}
-
-.cart-empty {
-    text-align: center;
-    padding: 40px 10px;
-    color: var(--brown-mid);
-}
-
-/* single book row inside cart */
+/* individual book row inside the cart */
 .cart-item {
     display: flex;
     gap: 12px;
@@ -177,19 +126,16 @@
     border-bottom: 1px solid var(--border-tan);
 }
 
-.cart-item img {
+/* thumbnail size shared by real cover images and fallback boxes */
+.cart-item img, .cart-item-placeholder {
     width: 48px;
     height: 70px;
-    object-fit: cover;
     border-radius: 4px;
-    border: 1px solid var(--border-tan);
 }
-
-/* fallback box if book has no cover image */
+.cart-item img { object-fit: cover; border: 1px solid var(--border-tan); }
+/* fallback brown box shown if a book cover fails to load or is missing */
 .cart-item-placeholder {
-    width: 48px;
-    height: 70px;
-    background-color: var(--brown-dark);
+    background: var(--brown-dark);
     color: var(--bg-card);
     font-size: 10px;
     display: flex;
@@ -197,49 +143,27 @@
     justify-content: center;
     text-align: center;
     padding: 4px;
-    border-radius: 4px;
     flex-shrink: 0;
 }
 
-.cart-item-info {
-    flex: 1;
-    min-width: 0;
-}
+/* min-width: 0 stops long book titles from breaking flex layout */
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-title { font-weight: bold; font-size: 14px; margin: 0 0 3px; color: var(--text-dark); }
+.cart-item-price { font-size: 13px; color: var(--brown-mid); margin: 0 0 7px; }
 
-.cart-item-title {
-    font-weight: bold;
-    font-size: 14px;
-    margin: 0 0 3px;
-    color: var(--text-dark);
-}
-
-.cart-item-price {
-    font-size: 13px;
-    color: var(--brown-mid);
-    margin: 0 0 7px;
-}
-
-/* + / - quantity buttons and remove link */
-.qty-controls {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
+/* minus / plus buttons and remove link */
+.qty-controls { display: inline-flex; align-items: center; gap: 8px; }
 .qty-btn {
     width: 26px;
     height: 26px;
     border: 1px solid var(--brown-mid);
-    background-color: var(--bg-sand);
+    background: var(--bg-sand);
     color: var(--text-dark);
     border-radius: 4px;
     font-weight: bold;
     cursor: pointer;
 }
-
-.qty-btn:hover {
-    background-color: var(--border-tan);
-}
+.qty-btn:hover { background: var(--border-tan); }
 
 .remove-item-btn {
     background: transparent;
@@ -252,81 +176,33 @@
     font-family: inherit;
 }
 
-/* bottom subtotal + checkout / clear buttons */
-.cart-drawer-footer {
-    padding: 16px 20px 20px;
-    background-color: var(--bg-sand);
-    border-top: 2px solid var(--border-tan);
-}
+/* sticky bottom bar with subtotal, checkout, and clear buttons */
+.cart-drawer-footer { padding: 16px 20px 20px; background: var(--bg-sand); border-top: 2px solid var(--border-tan); }
+.cart-subtotal-row { display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; color: var(--text-dark); margin-bottom: 12px; }
+.cart-footer-actions { display: flex; gap: 10px; }
 
-.cart-subtotal-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 18px;
-    font-weight: bold;
-    color: var(--text-dark);
-    margin-bottom: 12px;
-}
+.btn-checkout, .btn-clear-cart { border-radius: 6px; padding: 11px; font-family: inherit; cursor: pointer; }
+/* checkout takes up 2/3 of the row width, clear takes 1/3 */
+.btn-checkout { flex: 2; background: var(--brown-dark); color: #fff; border: none; font-size: 15px; font-weight: bold; }
+.btn-checkout:hover { background: var(--brown-mid); }
+.btn-clear-cart { flex: 1; background: var(--bg-cream); color: var(--brown-dark); border: 1px solid var(--brown-mid); font-size: 14px; }
+.btn-clear-cart:hover { background: var(--border-tan); }
 
-.cart-footer-actions {
-    display: flex;
-    gap: 10px;
-}
-
-.btn-checkout {
-    flex: 2;
-    background-color: var(--brown-dark);
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    padding: 11px;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.btn-checkout:hover {
-    background-color: var(--brown-mid);
-}
-
-.btn-clear-cart {
-    flex: 1;
-    background-color: var(--bg-cream);
-    color: var(--brown-dark);
-    border: 1px solid var(--brown-mid);
-    border-radius: 6px;
-    padding: 11px;
-    font-family: inherit;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.btn-clear-cart:hover {
-    background-color: var(--border-tan);
-}
-
-/* green confirmation message shown after clicking checkout */
+/* green confirmation message shown after placing an order */
 .checkout-banner {
     margin-top: 12px;
     padding: 10px 12px;
-    background-color: #e3f3e6;
+    background: #e3f3e6;
     border: 1px solid #2f6b3c;
     color: #1e4620;
     border-radius: 6px;
     font-size: 13px;
     display: none;
 }
+.checkout-banner.show { display: block; }
 
-.checkout-banner.show {
-    display: block;
-}
-
-/* =========================================================
-   4. BOOK DETAILS POPUP MODAL
-   ========================================================= */
-
-/* centered modal that pops in when clicking a book or Info button */
+/* --- 4. BOOK DETAILS MODAL --- */
+/* centered popup window that scales up slightly when opened */
 .book-modal {
     position: fixed;
     top: 50%;
@@ -336,23 +212,17 @@
     max-width: 92vw;
     max-height: 90vh;
     overflow-y: auto;
-    background-color: var(--bg-cream);
+    background: var(--bg-cream);
     border: 3px solid var(--brown-dark);
     border-radius: 10px;
     z-index: 1100;
     padding: 22px;
-    opacity: 0;
-    visibility: hidden;
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
 }
+.book-modal.open { transform: translate(-50%, -50%) scale(1); }
 
-.book-modal.open {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, -50%) scale(1);
-}
-
+/* modal header with book title on left and close button on right */
 .modal-top {
     display: flex;
     justify-content: space-between;
@@ -362,53 +232,29 @@
     padding-bottom: 10px;
     margin-bottom: 16px;
 }
+.modal-top h2 { margin: 0; border: none; padding: 0; font-size: 22px; }
 
-.modal-top h2 {
-    margin: 0;
-    border: none;
-    padding: 0;
-    font-size: 22px;
-}
-
-.modal-body {
-    display: flex;
-    gap: 18px;
-    align-items: flex-start;
-}
-
+/* side-by-side layout: cover image on the left, description & price on the right */
+.modal-body { display: flex; gap: 18px; align-items: flex-start; }
 .modal-body img {
     width: 150px;
     height: 220px;
     object-fit: contain;
     border-radius: 6px;
-    background-color: var(--bg-sand);
+    background: var(--bg-sand);
     padding: 6px;
     border: 1px solid var(--border-tan);
 }
+.modal-meta p { margin: 6px 0; font-size: 14px; line-height: 1.5; }
+.modal-price { font-size: 20px; font-weight: bold; color: var(--brown-mid); margin: 12px 0; }
 
-.modal-meta p {
-    margin: 6px 0;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.modal-price {
-    font-size: 20px;
-    font-weight: bold;
-    color: var(--brown-mid);
-    margin: 12px 0;
-}
-
-/* =========================================================
-   5. TOAST NOTIFICATION & MOBILE RESPONSIVENESS
-   ========================================================= */
-
-/* small popup alert in bottom-right corner */
+/* --- 5. TOAST POPUP & MOBILE --- */
+/* little notification pill in the bottom-right when adding/removing books */
 .toast {
     position: fixed;
     bottom: 22px;
     right: 22px;
-    background-color: var(--brown-dark);
+    background: var(--brown-dark);
     color: var(--bg-card);
     border: 2px solid var(--border-tan);
     padding: 12px 18px;
@@ -421,17 +267,9 @@
     transition: opacity 0.22s ease, transform 0.22s ease;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
 }
+.toast.show { opacity: 1; transform: translateY(0); }
 
-.toast.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* stack book cover above text in modal on small screens */
+/* stack cover above text inside the modal on phones */
 @media (max-width: 540px) {
-    .modal-body {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
+    .modal-body { flex-direction: column; align-items: center; text-align: center; }
 }

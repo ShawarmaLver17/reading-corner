@@ -2,7 +2,7 @@
 <?xml-stylesheet type="text/xsl" href="books.xsl"?>
 <!DOCTYPE bookstore SYSTEM "books.dtd">
 
-<bookstore>
+<bookstore xmlns="urn:reading-corner:books">
     <book id="davinci">
         <title>The Da Vinci Code</title>
         <author>Dan Brown</author>

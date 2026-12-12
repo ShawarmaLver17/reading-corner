@@ -5,7 +5,6 @@
 <!--PCDATA means text content within an ELEMENT-->
 <!--NOTE: dtd is case sensitive; !element would not work-->
 
-<!--Container elements-->
 <!--!ELEMENT is a declaration to the xml parser
 that an element named bookstore must contain 1 or more (>= 1) book elements -->
 <!--Should be zero or more (>= 0) be used; use the symbol * as in (book*)-->
@@ -16,7 +15,11 @@ that an element named bookstore must contain 1 or more (>= 1) book elements -->
 <!--NOTE: Order is VERY IMPORTANT and NOT INTERCHANGEABLE-->
 <!ELEMENT book (title, author, genre, price, ISBN, image?, description?)>
 
+<!--A namespace gives xml elements and atributes an identity
+using a unique identifier -->
 <!--Declare the default namespace used by the bookstore document-->
+<!--xmlns is the xml attribute for namespace declaration while urn (uniform resource name)
+is the namespace identifier-->
 <!ATTLIST bookstore
     xmlns CDATA #FIXED "urn:reading-corner:books"
 >
@@ -24,7 +27,7 @@ that an element named bookstore must contain 1 or more (>= 1) book elements -->
 <!--Every book must have a unique ID-->
 <!ATTLIST book id ID #REQUIRED>
 
-<!--Here we declare the default namespace used by the bookstore document;
+<!--Here we have the default namespace used by the bookstore document;
 FIXED is used since namespace wont be changing-->
 <!ATTLIST bookstore
     xmlns CDATA #FIXED "urn:reading-corner:books"

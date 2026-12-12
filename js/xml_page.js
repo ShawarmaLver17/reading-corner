@@ -28,7 +28,7 @@
             cell.textContent = mur ? `Rs ${Math.round(usd * MUR_RATE)}` : `$${usd.toFixed(2)}`;
         });
         const btn = $('xml-currency-btn');
-        if (btn) btn.textContent = mur ? 'Currency: MUR (Rs)' : 'Currency: USD ($)';if the button exists, set its label to match the current currency
+        if (btn) btn.textContent = mur ? 'Currency: MUR (Rs)' : 'Currency: USD ($)';//if the button exists, set its label to match the current currency
     };
 
     // switch USD <-> MUR and remember the choice
